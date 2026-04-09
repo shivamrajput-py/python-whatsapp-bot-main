@@ -94,7 +94,37 @@ def find(SUBC: str, TYPE: str ) -> dict:
 def generate_response(response):
     response: str = response.lower()
 
-    if '/pyq' in response:
+    if '/available_pyq' in response:
+        with open(r'./app/utils/data_files/Data.json', 'r') as fl:
+            doc = json.load(fl)
+        subjects = list(doc[0]['PYQ'].keys())
+        return f"Available subjects for PYQ are:\n" + "\n".join(subjects)
+
+    elif '/available_notes' in response:
+        with open(r'./app/utils/data_files/Data.json', 'r') as fl:
+            doc = json.load(fl)
+        subjects = list(doc[0]['NOTES'].keys())
+        return f"Available subjects for NOTES are:\n" + "\n".join(subjects)
+
+    elif '/available_assignment' in response:
+        with open(r'./app/utils/data_files/Data.json', 'r') as fl:
+            doc = json.load(fl)
+        subjects = list(doc[0]['ASSIGNMENTS'].keys())
+        return f"Available subjects for ASSIGNMENTS are:\n" + "\n".join(subjects)
+
+    elif '/available_playlist' in response:
+        with open(r'./app/utils/data_files/Data.json', 'r') as fl:
+            doc = json.load(fl)
+        subjects = list(doc[0]['PLAYLISTS'].keys())
+        return f"Available subjects for COURSE PLAYLISTS are:\n" + "\n".join(subjects)
+
+    elif '/available_books' in response:
+        with open(r'./app/utils/data_files/Data.json', 'r') as fl:
+            doc = json.load(fl)
+        subjects = list(doc[0]['BOOKS'].keys())
+        return f"Available subjects for BOOKS are:\n" + "\n".join(subjects)
+
+    elif '/pyq' in response:
         SUBC: str = response.replace('/pyq', '').replace(' ', '')
         if len(SUBC)<2: return "You haven't given the subject code in command!\nPlease Write the command like\n\n/pyq SUBJECT_CODE\n\nexample /pyq AM101\nin this way i will be able to provide you every available PYQ of AM101"
         else:
@@ -116,7 +146,7 @@ def generate_response(response):
         else:
             req_doc = find(SUBC.upper(), 'NOTES')
             if req_doc == False:
-                return "for the SUBJECT CODE {subjectcode}\n\nSorry either you are writing wrong subject code or I dont have any notes of this specific subject code, SORRY!\n\nContact for feedback and suggestion @shi_kun"
+                return f"for the SUBJECT CODE {SUBC}\n\nSorry either you are writing wrong subject code or I dont have any notes of this specific subject code, SORRY!\n\nContact for feedback and suggestion @shi_kun"
             else:
                 req_str: str = ''
                 for name in req_doc.keys():
@@ -130,7 +160,7 @@ def generate_response(response):
         else:
             req_doc = find(SUBC.upper(), 'ASSIGNMENTS')
             if req_doc == False:
-                return "for the SUBJECT CODE {subjectcode}\n\nSorry either you are writing wrong subject code or I dont have any Assignments of this specific subject code, SORRY!\n\nContact for feedback and suggestion @shi_kun"
+                return f"for the SUBJECT CODE {SUBC}\n\nSorry either you are writing wrong subject code or I dont have any Assignments of this specific subject code, SORRY!\n\nContact for feedback and suggestion @shi_kun"
             else:
                 req_str: str = ''
                 for name in req_doc.keys():
@@ -144,7 +174,7 @@ def generate_response(response):
         else:
             req_doc = find(SUBC.upper(), 'PLAYLISTS')
             if req_doc == False:
-                return "for the SUBJECT CODE {subjectcode}\n\nSorry either you are writing wrong subject code or I dont have any Playlist of this specific subject code, SORRY!\n\nContact for feedback and suggestion @shi_kun"
+                return f"for the SUBJECT CODE {SUBC}\n\nSorry either you are writing wrong subject code or I dont have any Playlist of this specific subject code, SORRY!\n\nContact for feedback and suggestion @shi_kun"
             else:
                 req_str: str = ''
                 for name in req_doc.keys():
@@ -158,7 +188,7 @@ def generate_response(response):
         else:
             req_doc = find(SUBC.upper(), 'BOOKS')
             if req_doc == False:
-                return "for the SUBJECT CODE {subjectcode}\n\nSorry either you are writing wrong subject code or I dont have any Books of this specific subject code, SORRY!\n\nContact for feedback and suggestion @shi_kun"
+                return f"for the SUBJECT CODE {SUBC}\n\nSorry either you are writing wrong subject code or I dont have any Books of this specific subject code, SORRY!\n\nContact for feedback and suggestion @shi_kun"
             else:
                 req_str: str = ''
                 for name in req_doc.keys():
